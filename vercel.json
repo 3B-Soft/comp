@@ -17,6 +17,9 @@
       "framework": "node",
       "entrypoint": "server.cjs",
       "installCommand": "bunx bun@1.4.4 install --frozen-lockfile",
+      "functions": {
+        "server.cjs": {"includeFiles": "../../node_modules/@react-email/render/dist/node/**"}
+      },
       "buildCommand": "bunx turbo run build --filter=@trycompai/api",
       "devCommand": "bun run dev:nest"
     },
