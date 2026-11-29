@@ -1,11 +1,8 @@
-import { env } from '@/env.mjs';
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { type NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-
-const API_BASE =
-  env.BACKEND_API_URL || env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
 
 /**
  * Backwards-compat alias for device-agent installs (pre-PR #2222) that call
@@ -22,7 +19,7 @@ export async function GET(req: NextRequest): Promise<Response> {
   const authorization = req.headers.get('authorization');
   if (authorization) headers['Authorization'] = authorization;
 
-  const response = await fetch(`${API_BASE}/api/auth/get-session`, {
+  const response = await fetch(`${getServerApiUrl()}/api/auth/get-session`, {
     method: 'GET',
     headers,
     redirect: 'manual',

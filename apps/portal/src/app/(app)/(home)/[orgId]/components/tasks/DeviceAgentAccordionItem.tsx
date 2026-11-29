@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import {
   LINUX_FILENAME,
   MAC_APPLE_SILICON_FILENAME,
@@ -79,7 +80,7 @@ export function DeviceAgentAccordionItem({
 
     try {
       // First, we need to get a download token/session from the API
-      const tokenResponse = await fetch('/api/download-agent/token', {
+      const tokenResponse = await fetch(portalPath('/api/download-agent/token'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -99,7 +100,7 @@ export function DeviceAgentAccordionItem({
 
       // Now trigger the actual download using the browser's native download mechanism
       // This will show in the browser's download UI immediately
-      const downloadUrl = `/api/download-agent?token=${encodeURIComponent(token)}`;
+      const downloadUrl = portalPath(`/api/download-agent?token=${encodeURIComponent(token)}`);
 
       // Method 1: Using a temporary link (most reliable)
       const a = document.createElement('a');

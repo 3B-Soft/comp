@@ -8,15 +8,12 @@
  * For browser-side auth (login, logout, hooks), use auth-client.ts instead.
  */
 
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import type { ReadonlyHeaders } from 'next/dist/server/web/spec-extension/adapters/headers';
 import { ac, allRoles } from './permissions';
 
 // Re-export permissions for convenience
 export { ac, allRoles };
-
-// Must point to the API server for server-to-server auth calls.
-const API_URL =
-  process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
 
 const IS_DEVELOPMENT = process.env.NODE_ENV === 'development';
 
@@ -123,7 +120,12 @@ function headersToObject(headers: ReadonlyHeaders | Headers): Record<string, str
   // Ensure Origin is always present — server actions may not have one.
   // better-auth requires it for CSRF protection on POST requests.
   if (!obj.origin && !obj.Origin) {
-    obj.origin = API_URL;
+    obj.origin =
+      process.env.BASE_URL ||
+      process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
+      process.env.NEXT_PUBLIC_API_URL ||
+      process.env.BACKEND_API_URL ||
+      'http://localhost:3333';
   }
   return obj;
 }
@@ -138,7 +140,7 @@ async function getSession(options: {
   headers: ReadonlyHeaders | Headers;
 }): Promise<Session | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/get-session`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/get-session`, {
       method: 'GET',
       headers: {
         ...headersToObject(options.headers),
@@ -171,7 +173,7 @@ async function getFullSession(options: {
   headers: ReadonlyHeaders | Headers;
 }): Promise<FullSession | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/get-full-session`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/get-full-session`, {
       method: 'GET',
       headers: {
         ...headersToObject(options.headers),
@@ -204,7 +206,7 @@ async function getActiveMember(options: {
   headers: ReadonlyHeaders | Headers;
 }): Promise<Member | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/organization/get-active-member`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/organization/get-active-member`, {
       method: 'GET',
       headers: {
         ...headersToObject(options.headers),
@@ -242,7 +244,7 @@ async function hasPermission(options: {
   };
 }): Promise<{ success: boolean; error?: string }> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/organization/has-permission`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/organization/has-permission`, {
       method: 'POST',
       headers: {
         ...headersToObject(options.headers),
@@ -284,7 +286,7 @@ async function listOrganizations(options: {
   headers: ReadonlyHeaders | Headers;
 }): Promise<Organization[]> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/organization/list`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/organization/list`, {
       method: 'GET',
       headers: {
         ...headersToObject(options.headers),
@@ -326,7 +328,7 @@ async function setActiveOrganization(options: {
   asResponse?: boolean;
 }): Promise<Response | Session | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/organization/set-active`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/organization/set-active`, {
       method: 'POST',
       headers: {
         ...headersToObject(options.headers),
@@ -377,7 +379,7 @@ async function getFullOrganization(options: {
   headers: ReadonlyHeaders | Headers;
 }): Promise<FullOrganization | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/organization/get-full-organization`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/organization/get-full-organization`, {
       method: 'GET',
       headers: {
         ...headersToObject(options.headers),
@@ -416,7 +418,7 @@ async function createInvitation(options: {
   };
 }): Promise<Invitation | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/organization/invite-member`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/organization/invite-member`, {
       method: 'POST',
       headers: {
         ...headersToObject(options.headers),
@@ -457,7 +459,7 @@ async function addMember(options: {
   };
 }): Promise<Member | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/organization/add-member`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/organization/add-member`, {
       method: 'POST',
       headers: {
         ...headersToObject(options.headers),
@@ -502,7 +504,7 @@ async function signUpEmail(options: {
   asResponse?: boolean;
 }): Promise<Response | Session | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/sign-up/email`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/sign-up/email`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -552,7 +554,7 @@ async function signInEmail(options: {
   asResponse?: boolean;
 }): Promise<Response | Session | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/sign-in/email`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/sign-in/email`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

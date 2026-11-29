@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import { Button } from '@trycompai/design-system';
 import { Checkmark } from '@trycompai/design-system/icons';
 import { useRouter } from 'next/navigation';
@@ -26,7 +27,7 @@ export function PolicyAcceptButton({
   const handleAccept = async () => {
     startTransition(async () => {
       try {
-        const res = await fetch('/api/portal/accept-policies', {
+        const res = await fetch(portalPath('/api/portal/accept-policies'), {
           method: 'POST',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },

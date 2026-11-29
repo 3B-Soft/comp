@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 
 type Status = 'redirecting' | 'success' | 'error';
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
 
 export default function DeviceCallbackPage() {
   const searchParams = useSearchParams();

@@ -1,3 +1,4 @@
+import { portalPath } from '@/app/lib/portal-path';
 import type { EmployeeTrainingVideoCompletion } from '@db';
 import { env } from '@/env.mjs';
 import useSWR from 'swr';
@@ -5,7 +6,7 @@ import { toast } from 'sonner';
 import { useCallback } from 'react';
 import { useParams } from 'next/navigation';
 
-const API_URL = env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+const API_URL = env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
 
 const SWR_KEY = `${API_URL}/v1/training/completions`;
 
@@ -44,7 +45,7 @@ export function useTrainingCompletions({
             // Portal self-service: goes through the portal API route (session +
             // membership), NOT the RBAC-gated NestJS endpoint, so employees on
             // custom roles without `portal:update` can still complete training.
-            const res = await fetch('/api/portal/complete-training', {
+            const res = await fetch(portalPath('/api/portal/complete-training'), {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               credentials: 'include',

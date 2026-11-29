@@ -19,7 +19,7 @@ import { ac, allRoles } from './permissions';
  * SECURITY NOTE: Authentication is handled via httpOnly cookies set by the API.
  * We do not store tokens in localStorage to prevent XSS attacks.
  */
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
 
 export const authClient = createAuthClient({
   baseURL: BASE_URL,

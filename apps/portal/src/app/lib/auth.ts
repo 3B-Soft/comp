@@ -8,10 +8,8 @@
  * For browser-side auth (login, logout, hooks), use auth-client.ts instead.
  */
 
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import type { ReadonlyHeaders } from 'next/dist/server/web/spec-extension/adapters/headers';
-
-const API_URL =
-  process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
 
 const IS_DEVELOPMENT = process.env.NODE_ENV === 'development';
 
@@ -95,7 +93,7 @@ function headersToObject(headers: ReadonlyHeaders | Headers): Record<string, str
  */
 async function getSession(options: { headers: ReadonlyHeaders | Headers }): Promise<Session | null> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/get-session`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/get-session`, {
       method: 'GET',
       headers: {
         ...headersToObject(options.headers),
@@ -126,7 +124,7 @@ async function setActiveOrganization(options: {
   body: { organizationId: string };
 }): Promise<void> {
   try {
-    const response = await fetch(`${API_URL}/api/auth/organization/set-active`, {
+    const response = await fetch(`${getServerApiUrl()}/api/auth/organization/set-active`, {
       method: 'POST',
       headers: {
         ...headersToObject(options.headers),

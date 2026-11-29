@@ -34,7 +34,7 @@ import { Tool, ToolHeader, ToolContent } from '@/components/ai-elements/tool';
 import { LogoSpinner } from '../logo-spinner';
 import { Avatar, AvatarFallback, AvatarImage } from '@trycompai/ui/avatar';
 
-const API_URL = env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+const API_URL = env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
 
 type AssistantStoredMessage = {
   id: string;

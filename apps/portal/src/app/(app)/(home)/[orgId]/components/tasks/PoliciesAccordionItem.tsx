@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import type { PortalPolicy } from '@/lib/portal-policy-types';
 import type { Member } from '@db';
 import {
@@ -36,7 +37,7 @@ export function PoliciesAccordionItem({ policies, member }: PoliciesAccordionIte
         .filter((p) => !acceptedPolicies.includes(p.id))
         .map((p) => p.id);
 
-      const res = await fetch('/api/portal/accept-policies', {
+      const res = await fetch(portalPath('/api/portal/accept-policies'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

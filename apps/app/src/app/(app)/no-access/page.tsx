@@ -4,7 +4,6 @@ import { serverApi } from '@/lib/api-server';
 import type { OrganizationFromMe } from '@/types';
 import { auth } from '@/utils/auth';
 import { headers } from 'next/headers';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 interface AuthMeResponse {
@@ -36,9 +35,9 @@ export default async function NoAccess() {
         <div className="flex flex-col text-center">
           <p>
             Your current role doesn&apos;t have access to the app. If you&apos;re looking for the employee portal, go to{' '}
-            <Link href="https://portal.trycomp.ai" className="text-primary underline">
-              portal.trycomp.ai
-            </Link>
+            <a href={process.env.NEXT_PUBLIC_PORTAL_URL || '/portal'} className="text-primary underline">
+              the employee portal
+            </a>
             .
           </p>
           <p>Please select another organization or contact your organization administrator.</p>

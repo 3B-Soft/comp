@@ -1,3 +1,4 @@
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { auth } from '@/app/lib/auth';
 import { env } from '@/env.mjs';
 import { db } from '@db/server';
@@ -147,7 +148,7 @@ async function sendCompletionEmailIfComplete({
   const serviceToken = env.SERVICE_TOKEN_PORTAL;
   if (!serviceToken) return;
 
-  const apiUrl = env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+  const apiUrl = getServerApiUrl();
 
   try {
     if (videoId === HIPAA_TRAINING_ID) {

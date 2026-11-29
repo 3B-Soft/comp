@@ -1,10 +1,21 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buildSignInCallbackUrls } from './auth-callback';
 
 const PORTAL_ORIGIN = 'https://portal.trycomp.ai';
 const API_ORIGIN = 'https://api.trycomp.ai';
 
 describe('buildSignInCallbackUrls', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('returns both callbacks under the portal mount on a shared domain', () => {
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/portal');
+    const urls = buildSignInCallbackUrls({ origin: 'https://comp.example', inviteCode: 'abc' });
+    expect(urls).toEqual({
+      callbackURL: 'https://comp.example/portal/invite/abc',
+      errorCallbackURL: 'https://comp.example/portal/auth',
+    });
+  });
+
   // CS-760: a new Microsoft/Entra user accepts a portal invite; the OAuth
   // callback errors and better-auth redirects to the errorCallbackURL. If that
   // URL is missing, better-auth defaults to the API baseURL and the user lands

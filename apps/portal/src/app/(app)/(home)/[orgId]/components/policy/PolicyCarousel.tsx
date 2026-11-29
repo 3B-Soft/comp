@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import type { PortalPolicy } from '@/lib/portal-policy-types';
 import type { Member } from '@db';
 import { Button, Text } from '@trycompai/design-system';
@@ -26,7 +27,7 @@ export function PolicyCarousel({
 
   const handleCompletePolicy = async (policyId: string) => {
     try {
-      const res = await fetch('/api/portal/mark-policy-completed', {
+      const res = await fetch(portalPath('/api/portal/mark-policy-completed'), {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

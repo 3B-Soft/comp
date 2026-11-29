@@ -1,6 +1,5 @@
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { headers } from 'next/headers';
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
 
 interface ApiResponse<T = unknown> {
   data?: T;
@@ -40,7 +39,7 @@ async function call<T = unknown>(
   }
 
   try {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    const response = await fetch(`${getServerApiUrl()}${endpoint}`, {
       method,
       headers: requestHeaders,
       body: body ? JSON.stringify(body) : undefined,

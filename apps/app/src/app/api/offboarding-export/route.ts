@@ -1,13 +1,11 @@
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
   const memberId = request.nextUrl.searchParams.get('memberId');
   const exportAll = request.nextUrl.searchParams.get('all') === 'true';
 
-  const apiUrl =
-    process.env.NEXT_PUBLIC_API_URL ||
-    process.env.API_BASE_URL ||
-    'http://localhost:3333';
+  const apiUrl = getServerApiUrl();
 
   const cookieHeader = request.headers.get('cookie') ?? '';
   const authorizationHeader = request.headers.get('authorization');

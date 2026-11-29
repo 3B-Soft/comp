@@ -1,7 +1,7 @@
 'use server';
 
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { authActionClient } from '@/actions/safe-action';
-import { env } from '@/env.mjs';
 import { headers } from 'next/headers';
 import { z } from 'zod';
 
@@ -29,10 +29,7 @@ export const downloadHipaaCertificate = authActionClient
       );
     }
 
-    const apiUrl =
-      env.NEXT_PUBLIC_API_URL ||
-      process.env.API_BASE_URL ||
-      'http://localhost:3333';
+    const apiUrl = getServerApiUrl();
 
     const headerStore = await headers();
     const cookieHeader = headerStore.get('cookie');

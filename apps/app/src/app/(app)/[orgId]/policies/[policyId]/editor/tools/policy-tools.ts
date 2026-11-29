@@ -1,4 +1,4 @@
-import { env } from '@/env.mjs';
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { type InferUITools, tool } from 'ai';
 import { z } from 'zod';
 
@@ -18,7 +18,7 @@ async function apiCall<T = unknown>({
   endpoint: string;
   cookieHeader: string;
 }): Promise<T> {
-  const baseUrl = env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+  const baseUrl = getServerApiUrl();
   const response = await fetch(`${baseUrl}${endpoint}`, {
     method: 'GET',
     headers: {

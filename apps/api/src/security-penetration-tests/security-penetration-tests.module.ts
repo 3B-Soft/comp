@@ -23,3 +23,8 @@ import { SecurityPenetrationTestsService } from './security-penetration-tests.se
   exports: [PentestCreditsService],
 })
 export class SecurityPenetrationTestsModule {}
+
+// Keep the compliance API available when the external integration is unconfigured.
+export const configuredPentestModules = process.env.MACED_API_KEY?.trim()
+  ? [SecurityPenetrationTestsModule]
+  : [];

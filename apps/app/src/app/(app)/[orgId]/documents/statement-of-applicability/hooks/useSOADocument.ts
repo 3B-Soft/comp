@@ -134,7 +134,7 @@ export function useSOADocument({ documentId, organizationId, fallbackData }: Use
     setIsExporting(true);
     try {
       const response = await fetch(
-        `${env.NEXT_PUBLIC_API_URL || 'http://localhost:3333'}/v1/soa/export`,
+        `${env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333'}/v1/soa/export`,
         {
           method: 'POST',
           credentials: 'include',

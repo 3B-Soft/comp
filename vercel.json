@@ -1,0 +1,51 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["iad1"],
+  "services": {
+    "dashboard": {
+      "root": "apps/app",
+      "framework": "nextjs",
+      "buildCommand": "NEXT_PUBLIC_API_URL='' bunx turbo run build --filter=@trycompai/app",
+      "devCommand": "NEXT_PUBLIC_API_URL='' bunx next dev --port $PORT",
+      "bindings": [
+        {"type": "service", "service": "api", "format": "url", "env": "COMP_API_INTERNAL_URL"}
+      ]
+    },
+    "api": {
+      "root": "apps/api",
+      "framework": "node",
+      "entrypoint": "server.cjs",
+      "buildCommand": "bunx turbo run build --filter=@trycompai/api",
+      "devCommand": "bun run dev:nest"
+    },
+    "portal": {
+      "root": "apps/portal",
+      "framework": "nextjs",
+      "buildCommand": "NEXT_PUBLIC_API_URL='' NEXT_PUBLIC_BASE_PATH=/portal bunx turbo run build --filter=@trycompai/portal",
+      "devCommand": "NEXT_PUBLIC_API_URL='' NEXT_PUBLIC_BASE_PATH=/portal bunx next dev --port $PORT",
+      "bindings": [
+        {"type": "service", "service": "api", "format": "url", "env": "COMP_API_INTERNAL_URL"}
+      ]
+    },
+    "framework-editor": {
+      "root": "apps/framework-editor",
+      "framework": "nextjs",
+      "buildCommand": "NEXT_PUBLIC_API_URL='' NEXT_PUBLIC_BASE_PATH=/framework-editor bunx turbo run build --filter=@trycompai/framework-editor",
+      "devCommand": "NEXT_PUBLIC_API_URL='' NEXT_PUBLIC_BASE_PATH=/framework-editor bunx next dev --port $PORT",
+      "bindings": [
+        {"type": "service", "service": "api", "format": "url", "env": "COMP_API_INTERNAL_URL"}
+      ]
+    }
+  },
+  "rewrites": [
+    {"source": "/portal/:path*", "destination": {"service": "portal"}},
+    {"source": "/framework-editor/:path*", "destination": {"service": "framework-editor"}},
+    {"source": "/api/auth/:handler(invitation|test-login|test-grant-access|test-db)", "destination": {"service": "dashboard"}},
+    {"source": "/api/auth/:path*", "destination": {"service": "api"}},
+    {"source": "/v1/:path*", "destination": {"service": "api"}},
+    {"source": "/api/docs/:path*", "destination": {"service": "api"}},
+    {"source": "/api/docs-json", "destination": {"service": "api"}},
+    {"source": "/mcp/download/:path*", "destination": {"service": "api"}},
+    {"source": "/(.*)", "destination": {"service": "dashboard"}}
+  ]
+}

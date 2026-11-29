@@ -14,7 +14,7 @@ export async function downloadAutomationPDF({
   automationId: string;
   automationName?: string;
 }): Promise<void> {
-  const baseUrl = env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+  const baseUrl = env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
   const endpoint = `/v1/tasks/${taskId}/evidence/automation/${automationId}/pdf`;
 
   await downloadFile(baseUrl + endpoint, {
@@ -35,7 +35,7 @@ export async function downloadTaskEvidenceZip({
   taskTitle?: string;
   includeJson?: boolean;
 }): Promise<void> {
-  const baseUrl = env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+  const baseUrl = env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
   const endpoint = `/v1/tasks/${taskId}/evidence/export?includeJson=${includeJson}`;
 
   await downloadFile(baseUrl + endpoint, {
@@ -53,7 +53,7 @@ export async function triggerBulkEvidenceExport({
 }: {
   includeJson?: boolean;
 }): Promise<{ runId: string; publicAccessToken: string }> {
-  const baseUrl = env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+  const baseUrl = env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
   const endpoint = `/v1/evidence-export/all?includeJson=${includeJson}`;
 
   const response = await fetch(baseUrl + endpoint, {

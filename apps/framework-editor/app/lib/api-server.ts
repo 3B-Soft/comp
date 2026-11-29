@@ -1,7 +1,5 @@
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { headers } from 'next/headers';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
-const BASE_PATH = `${API_URL}/v1/framework-editor`;
 
 export async function serverApi<T>(path: string): Promise<T> {
   const headerStore = await headers();
@@ -15,7 +13,7 @@ export async function serverApi<T>(path: string): Promise<T> {
     requestHeaders['Cookie'] = cookieHeader;
   }
 
-  const res = await fetch(`${BASE_PATH}${path}`, {
+  const res = await fetch(`${getServerApiUrl()}/v1/framework-editor${path}`, {
     headers: requestHeaders,
     cache: 'no-store',
   });

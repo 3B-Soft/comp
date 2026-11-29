@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Portal self-service must NOT depend on the employee's org RBAC role. This
 // suite is the CS-774 regression guard: an employee on a custom role that lacks
@@ -19,7 +19,6 @@ const mocks = vi.hoisted(() => ({
   afterTasks: [] as Array<() => unknown>,
   env: {
     SERVICE_TOKEN_PORTAL: undefined as string | undefined,
-    NEXT_PUBLIC_API_URL: 'http://api.test',
   },
 }));
 
@@ -85,7 +84,11 @@ function makeRawRequest(raw: string): NextRequest {
 }
 
 describe('POST /api/portal/complete-training', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   beforeEach(() => {
+    vi.stubEnv('COMP_API_INTERNAL_URL', 'http://api.test');
+    vi.stubEnv('NEXT_PUBLIC_API_URL', 'https://public.example');
     vi.clearAllMocks();
     mocks.afterTasks.length = 0;
     mocks.env.SERVICE_TOKEN_PORTAL = undefined;
