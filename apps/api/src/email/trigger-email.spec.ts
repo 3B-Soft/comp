@@ -7,7 +7,7 @@ const mockCreateKey = jest.fn((key: string, options: { scope: 'global' }) =>
   Promise.resolve(`${options.scope}:${key}`),
 );
 
-jest.mock('@react-email/render', () => ({
+jest.mock('react-email-render-v2', () => ({
   render: (...args: unknown[]) => mockRender(...args),
 }));
 jest.mock('@trigger.dev/sdk', () => ({
