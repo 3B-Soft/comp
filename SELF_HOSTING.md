@@ -90,6 +90,10 @@ See the [full troubleshooting guide](https://trycomp.ai/docs/self-hosting/docker
 
 Set the Vercel project root to the repository root. The dashboard owns `/`, the employee portal owns `/portal`, and the framework editor owns `/framework-editor`. The NestJS API serves `/v1`, Better Auth, Swagger and MCP downloads. The four dashboard-owned invitation and test handlers are listed before the Better Auth rewrite in `vercel.json`.
 
+Set `NODE_OPTIONS=--experimental-require-module` in the Vercel environment you deploy to. The compiled NestJS API uses CommonJS to load its ES module authentication library. [Vercel Node.js runtime settings](https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration)
+
+The dashboard validates `DATABASE_URL` and `RESEND_API_KEY` at runtime. Use a migrated PostgreSQL database and set `APP_AWS_REGION`, `APP_AWS_BUCKET_NAME`, `APP_AWS_ACCESS_KEY_ID` and `APP_AWS_SECRET_ACCESS_KEY` for the API's S3 configuration. Email sign-in also requires `TRIGGER_SECRET_KEY` for the deployed `send-email` task, with `RESEND_API_KEY` and a verified `RESEND_FROM_DEFAULT` sender in the worker environment.
+
 Configure the existing database, authentication, storage and email settings for each deployment environment. Use its public origin for `BASE_URL`, `NEXT_PUBLIC_APP_URL`, `BETTER_AUTH_URL` and `NEXT_PUBLIC_BETTER_AUTH_URL`. Set `NEXT_PUBLIC_PORTAL_URL` to that origin followed by `/portal`. Include the exact public origin in `AUTH_TRUSTED_ORIGINS` and register OAuth callbacks at that origin. Portal invitation emails need an absolute portal URL. External workers continue to need the public API origin in their own environment.
 
 Vercel injects `COMP_API_INTERNAL_URL` into the three frontend services. Leave that variable out of project settings and dotenv files. Browser requests use the current origin. Each Next.js build embeds its own mount path.
