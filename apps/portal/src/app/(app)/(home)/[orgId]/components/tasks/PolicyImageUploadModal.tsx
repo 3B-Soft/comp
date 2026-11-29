@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import { useRef, useState } from 'react';
 
 import {
@@ -82,7 +83,7 @@ export function PolicyImageUploadModal({
         formData.append('files', file, file.name);
       });
 
-      const response = await fetch('/api/confirm-fleet-policy', {
+      const response = await fetch(portalPath('/api/confirm-fleet-policy'), {
         method: 'POST',
         credentials: 'include',
         body: formData,

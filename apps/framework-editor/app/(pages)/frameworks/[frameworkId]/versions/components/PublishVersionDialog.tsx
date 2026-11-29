@@ -89,7 +89,7 @@ export function PublishVersionDialog({
     setIsSubmitting(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333'}/v1/framework-editor/framework/${frameworkId}/versions`,
+        `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333'}/v1/framework-editor/framework/${frameworkId}/versions`,
         {
           method: 'POST',
           credentials: 'include',

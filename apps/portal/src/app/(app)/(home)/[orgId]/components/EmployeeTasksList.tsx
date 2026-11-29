@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import { useTrainingCompletions } from '@/hooks/use-training-completions';
 import { HIPAA_TRAINING_ID } from '@/lib/data/hipaa-training-content';
 import { trainingVideos } from '@/lib/data/training-videos';
@@ -60,7 +61,7 @@ export const EmployeeTasksList = ({
     isValidating,
     mutate: fetchFleetPolicies,
   } = useSWR<{ device: Host | null; fleetPolicies: FleetPolicy[] }>(
-    `/api/fleet-policies?organizationId=${organizationId}`,
+    portalPath(`/api/fleet-policies?organizationId=${organizationId}`),
     async (url) => {
       const res = await fetch(url, { credentials: 'include' });
       if (!res.ok) throw new Error('Failed to fetch');
@@ -76,7 +77,7 @@ export const EmployeeTasksList = ({
 
   // Poll agent device status so compliance updates appear without full reload
   const { data: agentDeviceResponse } = useSWR<{ devices: Device[] }>(
-    deviceAgentStepEnabled ? `/api/device-agent/status?organizationId=${organizationId}` : null,
+    deviceAgentStepEnabled ? portalPath(`/api/device-agent/status?organizationId=${organizationId}`) : null,
     async (url) => {
       const res = await fetch(url, { credentials: 'include' });
       if (!res.ok) throw new Error('Failed to fetch');

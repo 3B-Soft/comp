@@ -13,6 +13,7 @@
         "@trycompai/company": "workspace:*",
         "@trycompai/db": "workspace:*",
         "@trycompai/ui": "workspace:*",
+        "@trycompai/utils": "workspace:*",
         "better-auth": "^1.6.13",
         "framer-motion": "^12.23.9",
         "lucide-react": "^1.7.0",

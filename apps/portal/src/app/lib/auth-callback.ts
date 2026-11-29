@@ -1,3 +1,5 @@
+import { portalPath } from './portal-path';
+
 export interface SignInCallbackUrls {
   /** Where better-auth sends the user after a successful OAuth sign-in. */
   callbackURL: string;
@@ -35,9 +37,9 @@ export function buildSignInCallbackUrls({
       : '/';
 
   return {
-    callbackURL: withSearchParams(new URL(successPath, origin), searchParams).toString(),
+    callbackURL: withSearchParams(new URL(portalPath(successPath), origin), searchParams).toString(),
     // On error, return the user to the portal sign-in page (never the API).
-    errorCallbackURL: withSearchParams(new URL('/auth', origin), searchParams).toString(),
+    errorCallbackURL: withSearchParams(new URL(portalPath('/auth'), origin), searchParams).toString(),
   };
 }
 

@@ -76,7 +76,7 @@ export function useQuestionnaireAutoAnswer({
 
     try {
       const response = await fetch(
-        `${env.NEXT_PUBLIC_API_URL || 'http://localhost:3333'}/v1/questionnaire/auto-answer`,
+        `${env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333'}/v1/questionnaire/auto-answer`,
         {
         method: 'POST',
         credentials: 'include',

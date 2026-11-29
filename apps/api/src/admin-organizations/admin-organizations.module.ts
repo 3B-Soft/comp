@@ -8,7 +8,7 @@ import { PoliciesModule } from '../policies/policies.module';
 import { CommentsModule } from '../comments/comments.module';
 import { AttachmentsModule } from '../attachments/attachments.module';
 import { BillingModule } from '../billing/billing.module';
-import { SecurityPenetrationTestsModule } from '../security-penetration-tests/security-penetration-tests.module';
+import { configuredPentestModules } from '../security-penetration-tests/security-penetration-tests.module';
 import { FrameworksModule } from '../frameworks/frameworks.module';
 import { AdminBillingActionsService } from './admin-billing-actions.service';
 import { AdminBillingController } from './admin-billing.controller';
@@ -38,7 +38,7 @@ import { AdminFrameworksController } from './admin-frameworks.controller';
     CommentsModule,
     AttachmentsModule,
     BillingModule,
-    SecurityPenetrationTestsModule,
+    ...configuredPentestModules,
     FrameworksModule,
   ],
   controllers: [
@@ -49,7 +49,7 @@ import { AdminFrameworksController } from './admin-frameworks.controller';
     AdminVendorsController,
     AdminContextController,
     AdminEvidenceController,
-    AdminPentestCreditsController,
+    ...(configuredPentestModules.length ? [AdminPentestCreditsController] : []),
     AdminBillingController,
     AdminFrameworksController,
   ],

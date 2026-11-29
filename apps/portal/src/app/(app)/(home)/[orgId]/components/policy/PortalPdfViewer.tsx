@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import {
   Card,
   CardContent,
@@ -44,7 +45,7 @@ export function PortalPdfViewer({
         if (versionId) {
           params.set('versionId', versionId);
         }
-        const res = await fetch(`/api/portal/policy-pdf-url?${params}`, {
+        const res = await fetch(portalPath(`/api/portal/policy-pdf-url?${params}`), {
           credentials: 'include',
         });
         if (!res.ok) {

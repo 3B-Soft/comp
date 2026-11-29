@@ -1,4 +1,4 @@
-import { env } from '@/env.mjs';
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { headers } from 'next/headers';
 
 export interface ApiResponse<T = unknown> {
@@ -22,7 +22,7 @@ async function call<T = unknown>(
   options: CallOptions = {},
 ): Promise<ApiResponse<T>> {
   const { method = 'GET', body } = options;
-  const baseUrl = env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+  const baseUrl = getServerApiUrl();
 
   const requestHeaders: Record<string, string> = {
     'Content-Type': 'application/json',

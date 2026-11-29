@@ -1,6 +1,7 @@
+import { getFleetPolicyResults } from '@/app/lib/fleet-policy-results';
 import { auth } from '@/app/lib/auth';
 import { getFleetInstance } from '@/utils/fleet';
-import type { FleetPolicyResult, Member } from '@db';
+import type { Member } from '@db';
 import { db } from '@db/server';
 import { PageHeader, PageLayout } from '@trycompai/design-system';
 import { headers } from 'next/headers';
@@ -132,7 +133,10 @@ const getFleetPolicies = async (
     ];
 
     // Get Policy Results from the database.
-    const fleetPolicyResults = await getFleetPolicyResults(member.organizationId);
+    const fleetPolicyResults = await getFleetPolicyResults({
+      organizationId: member.organizationId,
+      userId: member.userId,
+    });
     return {
       device,
       fleetPolicies: fleetPolicies.map((policy) => {
@@ -164,36 +168,5 @@ const getFleetPolicies = async (
       );
     }
     return { fleetPolicies: [], device: null };
-  }
-};
-
-const getFleetPolicyResults = async (organizationId: string): Promise<FleetPolicyResult[]> => {
-  try {
-    const portalBase = process.env.NEXT_PUBLIC_BETTER_AUTH_URL?.replace(/\/$/, '');
-    const url = `${portalBase}/api/fleet-policy?organizationId=${organizationId}`;
-
-    // Convert ReadonlyHeaders to a plain object for fetch
-    const headersList = await headers();
-    const headersObject: Record<string, string> = {};
-    headersList.forEach((value, key) => {
-      headersObject[key] = value;
-    });
-
-    const res = await fetch(url, {
-      method: 'GET',
-      headers: headersObject,
-      cache: 'no-store',
-    });
-
-    if (!res.ok) {
-      console.error('Failed to fetch fleet policy results', res.status, await res.text());
-      return [];
-    }
-
-    const json = (await res.json()) as { success?: boolean; data?: FleetPolicyResult[] };
-    return json.data ?? [];
-  } catch (error) {
-    console.error('Error fetching fleet policy results', error);
-    return [];
   }
 };

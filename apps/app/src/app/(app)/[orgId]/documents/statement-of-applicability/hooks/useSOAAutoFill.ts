@@ -38,7 +38,7 @@ export function useSOAAutoFill({ questions, documentId, organizationId, onUpdate
 
     try {
       const response = await fetch(
-        `${env.NEXT_PUBLIC_API_URL || 'http://localhost:3333'}/v1/soa/auto-fill`,
+        `${env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333'}/v1/soa/auto-fill`,
         {
           method: 'POST',
           headers: {

@@ -1,7 +1,5 @@
-import { env } from '@/env.mjs';
+import { getServerApiUrl } from '@trycompai/utils/server-api-url';
 import { NextResponse } from 'next/server';
-
-const API_BASE = env.BACKEND_API_URL || env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
 
 /**
  * Thin proxy that forwards device-agent requests to the NestJS API.
@@ -17,7 +15,7 @@ export async function proxyToApi(
   apiPath: string,
   method: 'GET' | 'POST' | 'HEAD' = 'GET',
 ): Promise<Response> {
-  const url = `${API_BASE}${apiPath}`;
+  const url = `${getServerApiUrl()}${apiPath}`;
 
   const headers: Record<string, string> = {};
 

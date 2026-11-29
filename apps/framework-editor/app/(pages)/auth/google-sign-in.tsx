@@ -11,7 +11,7 @@ export function GoogleSignIn({ inviteCode }: { inviteCode?: string }) {
 
   const handleSignIn = async () => {
     setLoading(true);
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const origin = window.location.origin + (process.env.NEXT_PUBLIC_BASE_PATH || '');
     const redirectTo = inviteCode ? `${origin}/invite/${inviteCode}` : `${origin}/`;
 
     await authClient.signIn.social({

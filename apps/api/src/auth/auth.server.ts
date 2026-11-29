@@ -6,6 +6,7 @@ import {
   VerifyEmail,
 } from '@trycompai/email';
 import { triggerEmail } from '../email/trigger-email';
+import { sendSignInEmail } from './send-sign-in-email';
 import { InviteEmail } from '../email/templates/invite-member';
 import { db } from '@db';
 import { betterAuth } from 'better-auth';
@@ -301,7 +302,7 @@ export const auth = betterAuth({
       if (process.env.NODE_ENV === 'development') {
         console.log('[Auth] Sending verification email to:', user.email);
       }
-      await triggerEmail({
+      await sendSignInEmail({
         to: user.email,
         subject: 'Verify your email for Comp AI',
         react: VerifyEmail({ email: user.email, url }),
@@ -543,7 +544,7 @@ export const auth = betterAuth({
           console.log('[Auth] Sending magic link to:', email);
           console.log('[Auth] Magic link URL:', url);
         }
-        await triggerEmail({
+        await sendSignInEmail({
           to: email,
           subject: 'Login to Comp AI',
           react: MagicLinkEmail({ email, url }),
@@ -557,7 +558,7 @@ export const auth = betterAuth({
         if (process.env.NODE_ENV === 'development') {
           console.log('[Auth] Sending OTP to:', email);
         }
-        await triggerEmail({
+        await sendSignInEmail({
           to: email,
           subject: 'One-Time Password for Comp AI',
           react: OTPVerificationEmail({ email, otp }),

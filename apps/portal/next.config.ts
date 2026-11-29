@@ -5,6 +5,7 @@ import './src/env.mjs';
 const isStandalone = process.env.NEXT_OUTPUT_STANDALONE === 'true';
 
 const config = {
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
   transpilePackages: [
     '@trycompai/auth',
     '@trycompai/db',

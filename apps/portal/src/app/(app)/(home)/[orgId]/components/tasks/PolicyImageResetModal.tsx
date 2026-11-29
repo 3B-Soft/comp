@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import { useState } from 'react';
 
 import {
@@ -34,7 +35,7 @@ export function PolicyImageResetModal({
     setIsDeleting(true);
     try {
       const params = new URLSearchParams({ organizationId, policyId: String(policyId) });
-      const res = await fetch(`/api/fleet-policy?${params}`, { method: 'DELETE', credentials: 'include' });
+      const res = await fetch(portalPath(`/api/fleet-policy?${params}`), { method: 'DELETE', credentials: 'include' });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data?.error ?? 'Failed to remove images');

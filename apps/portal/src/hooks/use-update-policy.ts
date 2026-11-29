@@ -1,5 +1,6 @@
 'use client';
 
+import { portalPath } from '@/app/lib/portal-path';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { JSONContent } from '@tiptap/react';
 
@@ -14,7 +15,7 @@ export function useUpdatePolicyContent() {
 
   return useMutation({
     mutationFn: async ({ policyId, organizationId, content }: UpdatePolicyContentInput) => {
-      const response = await fetch(`/api/policies/${policyId}`, {
+      const response = await fetch(portalPath(`/api/policies/${policyId}`), {
         method: 'PATCH',
         credentials: 'include',
         headers: {

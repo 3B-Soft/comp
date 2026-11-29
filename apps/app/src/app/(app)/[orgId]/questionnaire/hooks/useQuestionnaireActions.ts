@@ -306,7 +306,7 @@ export function useQuestionnaireActions({
     try {
       // Call the API to get the file as a blob
       const response = await fetch(
-        `${env.NEXT_PUBLIC_API_URL || 'http://localhost:3333'}/v1/questionnaire/export`,
+        `${env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333'}/v1/questionnaire/export`,
         {
           method: 'POST',
           credentials: 'include',

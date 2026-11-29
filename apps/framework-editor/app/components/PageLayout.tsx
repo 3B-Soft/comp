@@ -9,6 +9,7 @@ import {
   BreadcrumbSeparator,
 } from '@trycompai/ui/breadcrumb';
 import { Skeleton } from '@trycompai/ui/skeleton';
+import Link from 'next/link';
 import { Fragment } from 'react';
 
 interface PageLayoutProps {
@@ -57,7 +58,9 @@ export default function PageLayout({ children, breadcrumbs, isLoading = false }:
                       {index === breadcrumbs.length - 1 ? (
                         <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
                       ) : (
-                        <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
+                        <BreadcrumbLink asChild={Boolean(crumb.href)}>
+                          {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : crumb.label}
+                        </BreadcrumbLink>
                       )}
                     </BreadcrumbItem>
                     {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}

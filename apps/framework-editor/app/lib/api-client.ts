@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333';
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333';
 const BASE_PATH = `${API_URL}/v1/framework-editor`;
 
 export async function apiClient<T>(
