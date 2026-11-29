@@ -5,6 +5,7 @@
     "dashboard": {
       "root": "apps/app",
       "framework": "nextjs",
+      "installCommand": "bunx bun@1.4.4 install --frozen-lockfile",
       "buildCommand": "NEXT_PUBLIC_API_URL='' bunx turbo run build --filter=@trycompai/app",
       "devCommand": "NEXT_PUBLIC_API_URL='' bunx next dev --port $PORT",
       "bindings": [
@@ -15,12 +16,14 @@
       "root": "apps/api",
       "framework": "node",
       "entrypoint": "server.cjs",
+      "installCommand": "bunx bun@1.4.4 install --frozen-lockfile",
       "buildCommand": "bunx turbo run build --filter=@trycompai/api",
       "devCommand": "bun run dev:nest"
     },
     "portal": {
       "root": "apps/portal",
       "framework": "nextjs",
+      "installCommand": "bunx bun@1.4.4 install --frozen-lockfile",
       "buildCommand": "NEXT_PUBLIC_API_URL='' NEXT_PUBLIC_BASE_PATH=/portal bunx turbo run build --filter=@trycompai/portal",
       "devCommand": "NEXT_PUBLIC_API_URL='' NEXT_PUBLIC_BASE_PATH=/portal bunx next dev --port $PORT",
       "bindings": [
@@ -30,6 +33,7 @@
     "framework-editor": {
       "root": "apps/framework-editor",
       "framework": "nextjs",
+      "installCommand": "bunx bun@1.4.4 install --frozen-lockfile",
       "buildCommand": "NEXT_PUBLIC_API_URL='' NEXT_PUBLIC_BASE_PATH=/framework-editor bunx turbo run build --filter=@trycompai/framework-editor",
       "devCommand": "NEXT_PUBLIC_API_URL='' NEXT_PUBLIC_BASE_PATH=/framework-editor bunx next dev --port $PORT",
       "bindings": [
